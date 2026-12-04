@@ -9,7 +9,7 @@
 - Use red/green TDD, if there are tests for the project already.
 
 # Git & GitHub usage
-- When opening a GitHub PR, add a comment to document the session: Include the model, harness version, effort level, every user prompt verbatim, and a very brief summary of what happened in between user prompts. At the end, include a very quick assessment of how the session went and where we took a wrong turn.
+- Session PR comments: When opening a GitHub PR, add a comment to document the session: Include the model, harness version, effort level, every user prompt verbatim, and a very brief summary of what happened in between user prompts. Mention the tools/skills/plugins used here, omit the standard tools. At the end, include a very quick assessment of how the session went and where we took a wrong turn. Keep changing this comment when the PR changes. A new session for this PR results in a new session comment.
 - Favor fixing up / amending previous commits on open PRs over just appending more.
 - When pushing to an open PR, check whether the PR description needs an update.
 
