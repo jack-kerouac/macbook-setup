@@ -42,10 +42,15 @@ model_str="$model"
 [ "$ctx_size" -gt 0 ] && model_str+=" ($(awk "BEGIN { s = $ctx_size; if (s >= 1000000) printf \"%gM\", s / 1000000; else printf \"%gk\", s / 1000 }"))"
 [ -n "$effort" ] && model_str+=" [$effort]"
 
-# 2. Context tokens and percentage
+# 2. Context tokens and percentage.
+# used_percentage is relative to the auto-compact window, or to the context window size when auto-compact is off.
+# If it differs from tokens / context window size, auto-compact is on.
 tokens_fmt=$(awk "BEGIN { printf \"%.1fk\", $total_tokens / 1000 }")
 if [ -n "$used_pct" ]; then
-  ctx_str="ctx: ${tokens_fmt} ($(printf '%.0f' "$used_pct")%)"
+  auto_compact=$(awk "BEGIN { d = $used_pct - ($ctx_size > 0 ? $total_tokens * 100 / $ctx_size : $used_pct); print (d > 1 || d < -1) }")
+  ctx_str="ctx: ${tokens_fmt} ($(printf '%.0f' "$used_pct")%"
+  [ "$auto_compact" = 1 ] && ctx_str+=" of auto-compact"
+  ctx_str+=")"
 else
   ctx_str="ctx: ${tokens_fmt}"
 fi
